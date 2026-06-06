@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # Redis缓存
+  redis:
+    image: redis:7.0
+    container_name: bilibili-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - bilibili-network
+
+  # MinIO对象存储
+  minio:
+    image: minio/minio:latest
+    container_name: bilibili-minio
+    restart: always
+    environment:
+      MINIO_ROOT_USER: Lp8PG6oFvmMnPuxJVkQi
+      MINIO_ROOT_PASSWORD: MUZspDSjYg8FpPjoqNQ0QILnX2CRBUp
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    command: server --console-address ":9001" /data
+    networks:
+      - bilibili-network
+
+  # RocketMQ消息队列
+  rocketmq-namesrv:
+    image: apache/rocketmq:4.9.4
+    container_name: bilibili-rocketmq-namesrv
+    restart: always
+    ports:
+      - "9876:9876"
+    volumes:
+      - rocketmq-namesrv-data:/home/rocketmq/logs
+    command: sh mqnamesrv
+    networks:
+      - bilibili-network
+
+  rocketmq-broker:
+    image: apache/rocketmq:4.9.4
+    container_name: bilibili-rocketmq-broker
+    restart: always
+    ports:
+      - "10909:10909"
+      - "10911:10911"
+      - "10912:10912"
+    volumes:
+      - rocketmq-broker-data:/home/rocketmq/logs
+      - ./broker.conf:/home/rocketmq/conf/broker.conf
+    environment:
+      NAMESRV_ADDR: rocketmq-namesrv:9876
+    command: sh mqbroker -c /home/rocketmq/conf/broker.conf
+    depends_on:
+      - rocketmq-namesrv
+    networks:
+      - bilibili-network
+
+volumes:
+  redis-data:
+  minio-data:
+  rocketmq-namesrv-data:
+  rocketmq-broker-data:
+
+networks:
+  bilibili-network:
+    driver: bridge

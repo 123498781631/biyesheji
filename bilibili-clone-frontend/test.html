@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue Test</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      import { createApp } from 'vue';
+      
+      const app = createApp({
+        template: '<div style="text-align: center; margin-top: 50px; font-size: 24px;">Hello Vue 3!</div>'
+      });
+      
+      app.mount('#app');
+      console.log('Vue应用已成功初始化');
+    </script>
+  </body>
+</html>

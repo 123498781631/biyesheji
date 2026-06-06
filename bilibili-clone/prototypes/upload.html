@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频上传 - Bilibili视频平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 头部 -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">Bilibili</a>
+            <nav class="nav">
+                <a href="index.html">首页</a>
+                <a href="#">动画</a>
+                <a href="#">音乐</a>
+                <a href="#">游戏</a>
+                <a href="#">生活</a>
+                <a href="#">科技</a>
+                <a href="#">娱乐</a>
+            </nav>
+            <div class="user-actions">
+                <a href="index.html" class="btn btn-secondary">返回首页</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main>
+        <div class="upload-container">
+            <h1 class="upload-title">上传视频</h1>
+            
+            <!-- 视频文件上传 -->
+            <div class="upload-section">
+                <input type="file" id="video-file" accept="video/*" style="display: none;">
+                <label for="video-file" style="cursor: pointer; display: block;">
+                    <div class="upload-icon">📹</div>
+                    <div class="upload-text">点击上传视频文件</div>
+                    <div style="color: #999; font-size: 14px; margin-top: 5px;">支持 MP4、AVI、FLV 等格式，文件大小不超过 2GB</div>
+                </label>
+                <div id="video-preview" style="margin-top: 15px; display: none;">
+                    <h4>视频预览</h4>
+                    <video id="video-player" controls style="max-width: 100%; border-radius: 4px;"></video>
+                </div>
+            </div>
+            
+            <!-- 封面上传 -->
+            <div class="upload-section">
+                <input type="file" id="cover-file" accept="image/*" style="display: none;">
+                <label for="cover-file" style="cursor: pointer; display: block;">
+                    <div class="upload-icon">🖼️</div>
+                    <div class="upload-text">点击上传封面图片</div>
+                    <div style="color: #999; font-size: 14px; margin-top: 5px;">支持 JPG、PNG 格式，建议尺寸 1280x720</div>
+                </label>
+                <div id="cover-preview" style="margin-top: 15px; display: none;">
+                    <h4>封面预览</h4>
+                    <img id="cover-image" style="max-width: 100%; border-radius: 4px; max-height: 300px; object-fit: contain;">
+                </div>
+            </div>
+            
+            <!-- 视频信息表单 -->
+            <form id="upload-form">
+                <div class="form-group">
+                    <label for="video-title" class="form-label">视频标题</label>
+                    <input type="text" id="video-title" class="form-input" placeholder="请输入视频标题（不超过100字）" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="video-category" class="form-label">视频分类</label>
+                    <select id="video-category" class="form-select" required>
+                        <option value="">请选择分类</option>
+                        <option value="1">动画</option>
+                        <option value="2">音乐</option>
+                        <option value="3">游戏</option>
+                        <option value="4">生活</option>
+                        <option value="5">科技</option>
+                        <option value="6">娱乐</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="video-tags" class="form-label">视频标签</label>
+                    <input type="text" id="video-tags" class="form-input" placeholder="请输入标签，用逗号分隔（不超过10个）">
+                </div>
+                
+                <div class="form-group">
+                    <label for="video-description" class="form-label">视频描述</label>
+                    <textarea id="video-description" class="form-textarea" placeholder="请输入视频描述（不超过2000字）"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="video-status" class="form-label">视频状态</label>
+                    <select id="video-status" class="form-select" required>
+                        <option value="0">待审核</option>
+                        <option value="1">立即发布</option>
+                    </select>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary" style="padding: 12px 40px; font-size: 16px;">提交审核</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bilibili视频平台. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 视频文件上传预览
+        document.getElementById('video-file').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const videoPreview = document.getElementById('video-preview');
+                const videoPlayer = document.getElementById('video-player');
+                const videoURL = URL.createObjectURL(file);
+                
+                videoPlayer.src = videoURL;
+                videoPreview.style.display = 'block';
+            }
+        });
+        
+        // 封面图片上传预览
+        document.getElementById('cover-file').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const coverPreview = document.getElementById('cover-preview');
+                const coverImage = document.getElementById('cover-image');
+                const coverURL = URL.createObjectURL(file);
+                
+                coverImage.src = coverURL;
+                coverPreview.style.display = 'block';
+            }
+        });
+        
+        // 表单提交
+        document.getElementById('upload-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 模拟上传过程
+            alert('视频上传中，请稍候...');
+            
+            // 模拟上传成功
+            setTimeout(function() {
+                alert('视频上传成功！正在审核中...');
+                window.location.href = 'index.html';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频播放 - Bilibili视频平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 头部 -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">Bilibili</a>
+            <nav class="nav">
+                <a href="index.html">首页</a>
+                <a href="#">动画</a>
+                <a href="#">音乐</a>
+                <a href="#">游戏</a>
+                <a href="#">生活</a>
+                <a href="#">科技</a>
+                <a href="#">娱乐</a>
+            </nav>
+            <div class="user-actions">
+                <a href="upload.html" class="btn btn-primary">上传</a>
+                <a href="login.html" class="btn btn-secondary">登录</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="container">
+        <div class="video-play-container">
+            <!-- 视频播放器 -->
+            <div>
+                <div class="video-player">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                
+                <!-- 视频详情 -->
+                <div class="video-details">
+                    <h1 class="video-title-large">Spring Boot 2.7.18 教程：从入门到精通</h1>
+                    <div class="video-stats">
+                        <span>12.5万播放</span>
+                        <span>2.3万点赞</span>
+                        <span>5678收藏</span>
+                        <span>1234评论</span>
+                    </div>
+                    <div class="video-actions">
+                        <button class="btn btn-primary">点赞</button>
+                        <button class="btn btn-secondary">投币</button>
+                        <button class="btn btn-secondary">收藏</button>
+                        <button class="btn btn-secondary">分享</button>
+                    </div>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                        <h3>视频简介</h3>
+                        <p>本教程详细介绍了Spring Boot 2.7.18的核心功能和使用方法，包括项目初始化、自动配置、RESTful API开发、数据库集成、缓存使用等内容。适合Java开发者学习和参考。</p>
+                        <p>更新时间：2025-12-28</p>
+                    </div>
+                </div>
+                
+                <!-- 评论区 -->
+                <div class="video-details">
+                    <h3>评论 (1234)</h3>
+                    <div style="margin-bottom: 20px;">
+                        <textarea class="form-textarea" placeholder="发表你的看法..."></textarea>
+                        <div style="text-align: right; margin-top: 10px;">
+                            <button class="btn btn-primary">发布评论</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 评论列表 -->
+                    <div class="comment">
+                        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <img src="https://picsum.photos/seed/user1/40/40" alt="用户头像" style="border-radius: 50%; margin-right: 10px;">
+                            <div>
+                                <strong>技术爱好者</strong>
+                                <span style="color: #999; font-size: 12px; margin-left: 10px;">2025-12-28</span>
+                            </div>
+                        </div>
+                        <p>非常好的教程，讲解很详细，学到了很多东西！</p>
+                        <div style="margin-top: 10px; color: #666; font-size: 14px;">
+                            <a href="#">回复</a> · <span>123点赞</span>
+                        </div>
+                    </div>
+                    
+                    <div class="comment" style="margin-top: 20px;">
+                        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <img src="https://picsum.photos/seed/user2/40/40" alt="用户头像" style="border-radius: 50%; margin-right: 10px;">
+                            <div>
+                                <strong>Java开发者</strong>
+                                <span style="color: #999; font-size: 12px; margin-left: 10px;">2025-12-27</span>
+                            </div>
+                        </div>
+                        <p>请问老师，Spring Boot 2.7.18和3.x版本有什么主要区别？</p>
+                        <div style="margin-top: 10px; color: #666; font-size: 14px;">
+                            <a href="#">回复</a> · <span>45点赞</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 侧边栏：相关推荐 -->
+            <aside class="video-sidebar">
+                <h3>相关推荐</h3>
+                <div style="margin-top: 15px;">
+                    <!-- 推荐视频 1 -->
+                    <a href="video.html?id=2" style="display: flex; margin-bottom: 15px; text-decoration: none; color: #333;">
+                        <img src="https://picsum.photos/seed/video2/160/90" alt="视频封面" style="border-radius: 4px; margin-right: 10px;">
+                        <div style="flex: 1; min-width: 0;">
+                            <h4 style="font-weight: 500; margin-bottom: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Vue 3 最新特性解析与实战</h4>
+                            <div style="font-size: 12px; color: #666;">
+                                <div>前端大神</div>
+                                <div>8.9万播放</div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- 推荐视频 2 -->
+                    <a href="video.html?id=3" style="display: flex; margin-bottom: 15px; text-decoration: none; color: #333;">
+                        <img src="https://picsum.photos/seed/video3/160/90" alt="视频封面" style="border-radius: 4px; margin-right: 10px;">
+                        <div style="flex: 1; min-width: 0;">
+                            <h4 style="font-weight: 500; margin-bottom: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">MySQL 8.0 性能优化实战指南</h4>
+                            <div style="font-size: 12px; color: #666;">
+                                <div>数据库专家</div>
+                                <div>15.2万播放</div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- 推荐视频 3 -->
+                    <a href="video.html?id=4" style="display: flex; margin-bottom: 15px; text-decoration: none; color: #333;">
+                        <img src="https://picsum.photos/seed/video4/160/90" alt="视频封面" style="border-radius: 4px; margin-right: 10px;">
+                        <div style="flex: 1; min-width: 0;">
+                            <h4 style="font-weight: 500; margin-bottom: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Redis 缓存设计最佳实践</h4>
+                            <div style="font-size: 12px; color: #666;">
+                                <div>架构师</div>
+                                <div>10.3万播放</div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- 推荐视频 4 -->
+                    <a href="video.html?id=5" style="display: flex; margin-bottom: 15px; text-decoration: none; color: #333;">
+                        <img src="https://picsum.photos/seed/video5/160/90" alt="视频封面" style="border-radius: 4px; margin-right: 10px;">
+                        <div style="flex: 1; min-width: 0;">
+                            <h4 style="font-weight: 500; margin-bottom: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">MinIO 对象存储快速上手教程</h4>
+                            <div style="font-size: 12px; color: #666;">
+                                <div>云存储爱好者</div>
+                                <div>6.7万播放</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bilibili视频平台. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>

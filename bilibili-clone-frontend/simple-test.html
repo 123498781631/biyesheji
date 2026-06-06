@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bilibili Clone 简单测试</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background-color: #f5f7fa;
+      }
+      .test-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      }
+      .test-section {
+        margin-bottom: 30px;
+        padding: 20px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+      }
+      .test-title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #333;
+      }
+      .test-result {
+        padding: 10px;
+        border-radius: 4px;
+        margin: 10px 0;
+      }
+      .success {
+        background-color: #f0f9eb;
+        color: #67c23a;
+        border: 1px solid #c3e6cb;
+      }
+      .error {
+        background-color: #fef0f0;
+        color: #f56c6c;
+        border: 1px solid #fbc4ab;
+      }
+      .info {
+        background-color: #ecf5ff;
+        color: #409eff;
+        border: 1px solid #b3d8ff;
+      }
+      .test-button {
+        padding: 8px 16px;
+        background-color: #fb7299;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-right: 10px;
+      }
+      .test-button:hover {
+        background-color: #f56589;
+      }
+      #app {
+        margin: 20px 0;
+        padding: 20px;
+        background-color: #fafafa;
+        border: 1px dashed #ddd;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="test-container">
+      <h1>Bilibili Clone 前端测试</h1>
+      
+      <!-- 测试1: 基本HTML页面加载 -->
+      <div class="test-section">
+        <div class="test-title">测试1: 基本HTML页面加载</div>
+        <div class="test-result success">✓ HTML页面成功加载</div>
+      </div>
+      
+      <!-- 测试2: 静态资源访问 -->
+      <div class="test-section">
+        <div class="test-title">测试2: 静态资源访问</div>
+        <img src="/vite.svg" alt="Vite Logo" style="height: 50px; margin: 10px 0;">
+        <div class="test-result success">✓ 静态资源可以访问</div>
+      </div>
+      
+      <!-- 测试3: Vue 3 基本功能 -->
+      <div class="test-section">
+        <div class="test-title">测试3: Vue 3 基本功能</div>
+        <div id="app"></div>
+        <script type="module">
+          import { createApp } from './node_modules/vue/dist/vue.esm-browser.prod.js';
+          
+          const app = createApp({
+            data() {
+              return {
+                message: 'Hello Bilibili Clone!',
+                count: 0
+              }
+            },
+            template: `
+              <div>
+                <h3>{{ message }}</h3>
+                <p>点击次数: {{ count }}</p>
+                <button @click="count++" class="test-button">增加计数</button>
+                <button @click="count=0" class="test-button">重置</button>
+              </div>
+            `
+          });
+          
+          app.mount('#app');
+          console.log('Vue应用已成功初始化');
+        </script>
+      </div>
+      
+      <!-- 测试4: 网络请求 -->
+      <div class="test-section">
+        <div class="test-title">测试4: 网络请求</div>
+        <button class="test-button" onclick="testNetworkRequest()">测试后端连接</button>
+        <div id="network-result" class="test-result info">点击按钮测试后端连接...</div>
+        
+        <script>
+          async function testNetworkRequest() {
+            const resultDiv = document.getElementById('network-result');
+            resultDiv.className = 'test-result info';
+            resultDiv.innerHTML = '正在测试后端连接...';
+            
+            try {
+              const response = await fetch('http://localhost:8081/api/video/recommend', {
+                headers: {
+                  'Authorization': 'Basic dXNlcjp1c2VyMTIz'
+                }
+              });
+              
+              if (response.ok) {
+                const data = await response.json();
+                resultDiv.className = 'test-result success';
+                resultDiv.innerHTML = `✓ 后端连接成功，返回了 ${data.length} 个视频`;
+              } else {
+                resultDiv.className = 'test-result error';
+                resultDiv.innerHTML = `✗ 后端连接失败，状态码: ${response.status}`;
+              }
+            } catch (error) {
+              resultDiv.className = 'test-result error';
+              resultDiv.innerHTML = `✗ 后端连接出错: ${error.message}`;
+            }
+          }
+        </script>
+      </div>
+      
+      <!-- 测试5: 浏览器兼容性 -->
+      <div class="test-section">
+        <div class="test-title">测试5: 浏览器兼容性</div>
+        <div class="test-result info">
+          <p>浏览器信息: <span id="browser-info"></span></p>
+          <p>JavaScript版本: <span id="js-version"></span></p>
+        </div>
+        
+        <script>
+          // 检测浏览器信息
+          const browserInfo = {
+            appName: navigator.appName,
+            appVersion: navigator.appVersion,
+            userAgent: navigator.userAgent,
+            platform: navigator.platform
+          };
+          
+          document.getElementById('browser-info').textContent = browserInfo.userAgent;
+          document.getElementById('js-version').textContent = typeof Symbol === 'function' ? 'ES6+' : 'ES5';
+        </script>
+      </div>
+      
+      <!-- 调试指南 -->
+      <div class="test-section">
+        <div class="test-title">调试指南</div>
+        <ul style="margin-left: 20px;">
+          <li>如果您看到本页面，说明基本HTML页面可以正常访问</li>
+          <li>如果Vue测试部分显示"Hello Bilibili Clone!"并可以点击按钮增加计数，说明Vue 3基本功能正常</li>
+          <li>如果后端连接测试显示成功，说明前后端可以正常通信</li>
+          <li>如果仍然有问题，建议：</li>
+          <ul style="margin-left: 20px;">
+            <li>清除浏览器缓存（Ctrl+Shift+Delete）</li>
+            <li>使用其他浏览器测试</li>
+            <li>检查浏览器控制台是否有错误（F12 -> 控制台）</li>
+            <li>检查网络请求是否正常（F12 -> 网络）</li>
+          </ul>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

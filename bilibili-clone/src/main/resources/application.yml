@@ -1,0 +1,84 @@
+# Spring Boot 应用配置
+spring:
+  application:
+    name: bilibili-clone
+  
+  # 路径匹配配置（解决Swagger兼容问题）
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/bilibili_clone?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+  
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 3000ms
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 2GB
+      max-request-size: 2GB
+
+# MyBatis Plus配置
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.bilibili.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: true
+  global-config:
+    db-config:
+      id-type: auto
+  # 自动建表配置（已注释，用户手动创建表）
+  # schema: classpath:sql/schema.sql
+  # data: classpath:sql/data.sql
+
+# MinIO配置
+minio:
+  endpoint: http://localhost:9000
+  access-key: gehC0OUHayZYhH39qnTZ
+  secret-key: bpQgpfFbCDs1vNsakIYTO4rjldityj9uDpz1QlzZ
+  bucket: desgin
+
+# JWT配置
+jwt:
+  secret: bilibili-clone-secret-key
+  expiration: 604800000 # 7天，单位毫秒
+
+# 服务器配置
+server:
+  port: 8081
+  servlet:
+    context-path: /
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,application/json,application/javascript,application/xml
+    min-response-size: 1024
+
+# 日志配置
+logging:
+  level:
+    root: info
+    com.bilibili: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'
+    file: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'
+  file:
+    name: logs/bilibili-clone.log
+
+# RocketMQ配置（暂时禁用）
+# rocketmq:
+#   name-server: localhost:9876
+#   producer:
+#     group: bilibili-clone-producer-group
+#   consumer:
+#     group: bilibili-clone-consumer-group

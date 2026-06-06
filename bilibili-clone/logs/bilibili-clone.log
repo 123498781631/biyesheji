@@ -1,0 +1,125 @@
+2026-05-26 14:55:14 [main] INFO  com.bilibili.BilibiliCloneApplication - Starting BilibiliCloneApplication using Java 1.8.0_492 on DESKTOP-TK8PU43 with PID 278824 (C:\Users\Eyjafjalla\Desktop\bilibili-clone\target\classes started by Eyjafjalla in C:\Users\Eyjafjalla\Desktop\bilibili-clone)
+2026-05-26 14:55:14 [main] DEBUG com.bilibili.BilibiliCloneApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-05-26 14:55:14 [main] INFO  com.bilibili.BilibiliCloneApplication - No active profile set, falling back to 1 default profile: "default"
+2026-05-26 14:55:16 [main] INFO  o.s.d.r.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-05-26 14:55:16 [main] INFO  o.s.d.r.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-05-26 14:55:16 [main] INFO  o.s.d.r.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 26 ms. Found 0 Redis repository interfaces.
+2026-05-26 14:55:17 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8081 (http)
+2026-05-26 14:55:17 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-26 14:55:17 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-05-26 14:55:17 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-26 14:55:17 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2894 ms
+2026-05-26 14:55:21 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8081 (http) with context path ''
+2026-05-26 14:55:22 [main] INFO  com.bilibili.BilibiliCloneApplication - Started BilibiliCloneApplication in 8.636 seconds (JVM running for 10.628)
+2026-05-26 14:57:19 [http-nio-8081-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-26 14:57:19 [http-nio-8081-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-26 14:57:19 [http-nio-8081-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+2026-05-26 14:57:19 [http-nio-8081-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-26 14:57:19 [http-nio-8081-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-26 14:57:19 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM video WHERE (status = ?)
+2026-05-26 14:57:19 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==> Parameters: 1(Integer)
+2026-05-26 14:57:19 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:57:19 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.VideoMapper.selectPage - ==>  Preparing: SELECT id,user_id,title,description,cover_url,video_url,category_id,tags,duration,view_count,like_count,comment_count,favorite_count,status,created_at,updated_at FROM video WHERE (status = ?) ORDER BY created_at DESC LIMIT ?
+2026-05-26 14:57:19 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.VideoMapper.selectPage - ==> Parameters: 1(Integer), 10(Long)
+2026-05-26 14:57:19 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.VideoMapper.selectPage - <==      Total: 1
+2026-05-26 14:57:27 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM video WHERE (status = ?)
+2026-05-26 14:57:27 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==> Parameters: 0(Integer)
+2026-05-26 14:57:27 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:57:38 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM video
+2026-05-26 14:57:38 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==> Parameters: 
+2026-05-26 14:57:38 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:57:38 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.VideoMapper.selectPage - ==>  Preparing: SELECT id,user_id,title,description,cover_url,video_url,category_id,tags,duration,view_count,like_count,comment_count,favorite_count,status,created_at,updated_at FROM video ORDER BY created_at DESC LIMIT ?
+2026-05-26 14:57:38 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.VideoMapper.selectPage - ==> Parameters: 10(Long)
+2026-05-26 14:57:38 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.VideoMapper.selectPage - <==      Total: 1
+2026-05-26 14:57:40 [http-nio-8081-exec-4] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM user
+2026-05-26 14:57:40 [http-nio-8081-exec-4] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - ==> Parameters: 
+2026-05-26 14:57:40 [http-nio-8081-exec-4] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:57:40 [http-nio-8081-exec-4] DEBUG com.bilibili.mapper.UserMapper.selectPage - ==>  Preparing: SELECT id,username,password,email,phone,avatar,nickname,gender,birthdate,bio,status,role,created_at,updated_at FROM user LIMIT ?
+2026-05-26 14:57:40 [http-nio-8081-exec-4] DEBUG com.bilibili.mapper.UserMapper.selectPage - ==> Parameters: 10(Long)
+2026-05-26 14:57:40 [http-nio-8081-exec-4] DEBUG com.bilibili.mapper.UserMapper.selectPage - <==      Total: 3
+2026-05-26 14:57:41 [http-nio-8081-exec-6] DEBUG com.bilibili.mapper.DanmuMapper.selectList - ==>  Preparing: SELECT id,video_id,user_id,content,time,color,type,status,created_at,updated_at FROM danmu
+2026-05-26 14:57:41 [http-nio-8081-exec-6] DEBUG com.bilibili.mapper.DanmuMapper.selectList - ==> Parameters: 
+2026-05-26 14:57:41 [http-nio-8081-exec-6] DEBUG com.bilibili.mapper.DanmuMapper.selectList - <==      Total: 0
+2026-05-26 14:57:47 [http-nio-8081-exec-7] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM video WHERE (status = ?)
+2026-05-26 14:57:47 [http-nio-8081-exec-7] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==> Parameters: 1(Integer)
+2026-05-26 14:57:47 [http-nio-8081-exec-7] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:57:47 [http-nio-8081-exec-7] DEBUG com.bilibili.mapper.VideoMapper.selectPage - ==>  Preparing: SELECT id,user_id,title,description,cover_url,video_url,category_id,tags,duration,view_count,like_count,comment_count,favorite_count,status,created_at,updated_at FROM video WHERE (status = ?) ORDER BY created_at DESC LIMIT ?
+2026-05-26 14:57:47 [http-nio-8081-exec-7] DEBUG com.bilibili.mapper.VideoMapper.selectPage - ==> Parameters: 1(Integer), 10(Long)
+2026-05-26 14:57:47 [http-nio-8081-exec-7] DEBUG com.bilibili.mapper.VideoMapper.selectPage - <==      Total: 1
+2026-05-26 14:57:53 [http-nio-8081-exec-8] DEBUG com.bilibili.mapper.UserMapper.selectById - ==>  Preparing: SELECT id,username,password,email,phone,avatar,nickname,gender,birthdate,bio,status,role,created_at,updated_at FROM user WHERE id=?
+2026-05-26 14:57:53 [http-nio-8081-exec-8] DEBUG com.bilibili.mapper.UserMapper.selectById - ==> Parameters: 3(Long)
+2026-05-26 14:57:53 [http-nio-8081-exec-8] DEBUG com.bilibili.mapper.UserMapper.selectById - <==      Total: 1
+2026-05-26 14:57:53 [http-nio-8081-exec-9] DEBUG com.bilibili.mapper.UserMapper.selectById - ==>  Preparing: SELECT id,username,password,email,phone,avatar,nickname,gender,birthdate,bio,status,role,created_at,updated_at FROM user WHERE id=?
+2026-05-26 14:57:53 [http-nio-8081-exec-9] DEBUG com.bilibili.mapper.UserMapper.selectById - ==> Parameters: 3(Long)
+2026-05-26 14:57:53 [http-nio-8081-exec-9] DEBUG com.bilibili.mapper.UserMapper.selectById - <==      Total: 1
+2026-05-26 14:57:53 [http-nio-8081-exec-10] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM video WHERE (user_id = ?)
+2026-05-26 14:57:53 [http-nio-8081-exec-10] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==> Parameters: 3(Long)
+2026-05-26 14:57:53 [http-nio-8081-exec-10] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:57:53 [http-nio-8081-exec-10] DEBUG com.bilibili.mapper.VideoMapper.selectPage - ==>  Preparing: SELECT id,user_id,title,description,cover_url,video_url,category_id,tags,duration,view_count,like_count,comment_count,favorite_count,status,created_at,updated_at FROM video WHERE (user_id = ?) ORDER BY created_at DESC LIMIT ?
+2026-05-26 14:57:53 [http-nio-8081-exec-10] DEBUG com.bilibili.mapper.VideoMapper.selectPage - ==> Parameters: 3(Long), 10(Long)
+2026-05-26 14:57:53 [http-nio-8081-exec-10] DEBUG com.bilibili.mapper.VideoMapper.selectPage - <==      Total: 1
+2026-05-26 14:57:53 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM video WHERE (user_id = ?)
+2026-05-26 14:57:53 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==> Parameters: 3(Long)
+2026-05-26 14:57:53 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:57:53 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.VideoMapper.selectPage - ==>  Preparing: SELECT id,user_id,title,description,cover_url,video_url,category_id,tags,duration,view_count,like_count,comment_count,favorite_count,status,created_at,updated_at FROM video WHERE (user_id = ?) ORDER BY created_at DESC LIMIT ?
+2026-05-26 14:57:53 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.VideoMapper.selectPage - ==> Parameters: 3(Long), 10(Long)
+2026-05-26 14:57:53 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.VideoMapper.selectPage - <==      Total: 1
+2026-05-26 14:57:59 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.VideoMapper.selectById - ==>  Preparing: SELECT id,user_id,title,description,cover_url,video_url,category_id,tags,duration,view_count,like_count,comment_count,favorite_count,status,created_at,updated_at FROM video WHERE id=?
+2026-05-26 14:57:59 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.VideoMapper.selectById - ==> Parameters: 2(Long)
+2026-05-26 14:57:59 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.VideoMapper.selectById - <==      Total: 1
+2026-05-26 14:57:59 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.VideoMapper.selectById - ==>  Preparing: SELECT id,user_id,title,description,cover_url,video_url,category_id,tags,duration,view_count,like_count,comment_count,favorite_count,status,created_at,updated_at FROM video WHERE id=?
+2026-05-26 14:57:59 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.VideoMapper.selectById - ==> Parameters: 2(Long)
+2026-05-26 14:57:59 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.VideoMapper.selectById - <==      Total: 1
+2026-05-26 14:57:59 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.VideoMapper.updateById - ==>  Preparing: UPDATE video SET user_id=?, title=?, description=?, cover_url=?, video_url=?, category_id=?, tags=?, duration=?, view_count=?, like_count=?, comment_count=?, favorite_count=?, status=?, created_at=?, updated_at=? WHERE id=?
+2026-05-26 14:57:59 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.VideoMapper.updateById - ==> Parameters: 3(Long), 123(String), (String), http://localhost:9000/desgin/a20b98e0-769b-435c-a271-b9ca19c1bd15.jpg(String), http://localhost:9000/desgin/f6311d2e-5362-41cd-bfa7-53dcc36938e9.mp4(String), 6(Long), (String), 115(Integer), 14(Long), 0(Long), 0(Long), 0(Long), 1(Integer), 2026-05-19 13:21:15.0(Timestamp), 2026-05-19 13:21:15.0(Timestamp), 2(Long)
+2026-05-26 14:57:59 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.VideoMapper.updateById - <==    Updates: 1
+2026-05-26 14:57:59 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM video WHERE (status = ?)
+2026-05-26 14:57:59 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - ==> Parameters: 1(Integer)
+2026-05-26 14:57:59 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.VideoMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:57:59 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.VideoMapper.selectPage - ==>  Preparing: SELECT id,user_id,title,description,cover_url,video_url,category_id,tags,duration,view_count,like_count,comment_count,favorite_count,status,created_at,updated_at FROM video WHERE (status = ?) ORDER BY created_at DESC LIMIT ?
+2026-05-26 14:57:59 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.VideoMapper.selectPage - ==> Parameters: 1(Integer), 5(Long)
+2026-05-26 14:57:59 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.VideoMapper.selectPage - <==      Total: 1
+2026-05-26 14:58:13 [http-nio-8081-exec-4] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM user
+2026-05-26 14:58:13 [http-nio-8081-exec-4] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - ==> Parameters: 
+2026-05-26 14:58:13 [http-nio-8081-exec-4] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:58:13 [http-nio-8081-exec-4] DEBUG com.bilibili.mapper.UserMapper.selectPage - ==>  Preparing: SELECT id,username,password,email,phone,avatar,nickname,gender,birthdate,bio,status,role,created_at,updated_at FROM user LIMIT ?
+2026-05-26 14:58:13 [http-nio-8081-exec-4] DEBUG com.bilibili.mapper.UserMapper.selectPage - ==> Parameters: 10(Long)
+2026-05-26 14:58:13 [http-nio-8081-exec-4] DEBUG com.bilibili.mapper.UserMapper.selectPage - <==      Total: 3
+2026-05-26 14:58:14 [http-nio-8081-exec-5] DEBUG com.bilibili.mapper.DanmuMapper.selectList - ==>  Preparing: SELECT id,video_id,user_id,content,time,color,type,status,created_at,updated_at FROM danmu
+2026-05-26 14:58:14 [http-nio-8081-exec-5] DEBUG com.bilibili.mapper.DanmuMapper.selectList - ==> Parameters: 
+2026-05-26 14:58:14 [http-nio-8081-exec-5] DEBUG com.bilibili.mapper.DanmuMapper.selectList - <==      Total: 0
+2026-05-26 14:58:14 [http-nio-8081-exec-6] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM user
+2026-05-26 14:58:14 [http-nio-8081-exec-6] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - ==> Parameters: 
+2026-05-26 14:58:14 [http-nio-8081-exec-6] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:58:14 [http-nio-8081-exec-6] DEBUG com.bilibili.mapper.UserMapper.selectPage - ==>  Preparing: SELECT id,username,password,email,phone,avatar,nickname,gender,birthdate,bio,status,role,created_at,updated_at FROM user LIMIT ?
+2026-05-26 14:58:14 [http-nio-8081-exec-6] DEBUG com.bilibili.mapper.UserMapper.selectPage - ==> Parameters: 10(Long)
+2026-05-26 14:58:14 [http-nio-8081-exec-6] DEBUG com.bilibili.mapper.UserMapper.selectPage - <==      Total: 3
+2026-05-26 14:58:15 [http-nio-8081-exec-7] DEBUG com.bilibili.mapper.DanmuMapper.selectList - ==>  Preparing: SELECT id,video_id,user_id,content,time,color,type,status,created_at,updated_at FROM danmu
+2026-05-26 14:58:15 [http-nio-8081-exec-7] DEBUG com.bilibili.mapper.DanmuMapper.selectList - ==> Parameters: 
+2026-05-26 14:58:15 [http-nio-8081-exec-7] DEBUG com.bilibili.mapper.DanmuMapper.selectList - <==      Total: 0
+2026-05-26 14:58:16 [http-nio-8081-exec-8] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM user
+2026-05-26 14:58:16 [http-nio-8081-exec-8] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - ==> Parameters: 
+2026-05-26 14:58:16 [http-nio-8081-exec-8] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:58:16 [http-nio-8081-exec-8] DEBUG com.bilibili.mapper.UserMapper.selectPage - ==>  Preparing: SELECT id,username,password,email,phone,avatar,nickname,gender,birthdate,bio,status,role,created_at,updated_at FROM user LIMIT ?
+2026-05-26 14:58:16 [http-nio-8081-exec-8] DEBUG com.bilibili.mapper.UserMapper.selectPage - ==> Parameters: 10(Long)
+2026-05-26 14:58:16 [http-nio-8081-exec-8] DEBUG com.bilibili.mapper.UserMapper.selectPage - <==      Total: 3
+2026-05-26 14:58:17 [http-nio-8081-exec-9] DEBUG com.bilibili.mapper.DanmuMapper.selectList - ==>  Preparing: SELECT id,video_id,user_id,content,time,color,type,status,created_at,updated_at FROM danmu
+2026-05-26 14:58:17 [http-nio-8081-exec-9] DEBUG com.bilibili.mapper.DanmuMapper.selectList - ==> Parameters: 
+2026-05-26 14:58:17 [http-nio-8081-exec-9] DEBUG com.bilibili.mapper.DanmuMapper.selectList - <==      Total: 0
+2026-05-26 14:59:07 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM user
+2026-05-26 14:59:07 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - ==> Parameters: 
+2026-05-26 14:59:07 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:59:07 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.UserMapper.selectPage - ==>  Preparing: SELECT id,username,password,email,phone,avatar,nickname,gender,birthdate,bio,status,role,created_at,updated_at FROM user LIMIT ?
+2026-05-26 14:59:07 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.UserMapper.selectPage - ==> Parameters: 10(Long)
+2026-05-26 14:59:08 [http-nio-8081-exec-1] DEBUG com.bilibili.mapper.UserMapper.selectPage - <==      Total: 3
+2026-05-26 14:59:29 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.DanmuMapper.selectList - ==>  Preparing: SELECT id,video_id,user_id,content,time,color,type,status,created_at,updated_at FROM danmu
+2026-05-26 14:59:29 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.DanmuMapper.selectList - ==> Parameters: 
+2026-05-26 14:59:29 [http-nio-8081-exec-2] DEBUG com.bilibili.mapper.DanmuMapper.selectList - <==      Total: 0
+2026-05-26 14:59:29 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM user
+2026-05-26 14:59:29 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - ==> Parameters: 
+2026-05-26 14:59:29 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.UserMapper.selectPage_mpCount - <==      Total: 1
+2026-05-26 14:59:29 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.UserMapper.selectPage - ==>  Preparing: SELECT id,username,password,email,phone,avatar,nickname,gender,birthdate,bio,status,role,created_at,updated_at FROM user LIMIT ?
+2026-05-26 14:59:29 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.UserMapper.selectPage - ==> Parameters: 10(Long)
+2026-05-26 14:59:29 [http-nio-8081-exec-3] DEBUG com.bilibili.mapper.UserMapper.selectPage - <==      Total: 3
+2026-05-26 15:00:24 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-26 15:00:24 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
